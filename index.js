@@ -19,7 +19,7 @@ app.get('/', (req, res)=>{
 io.on("connection", (socket)=>{
     socket.on("send-live-location", (data)=>{
         //accept loaction and send back to frontend received from socket
-         console.log(`Received from ${socket.id}:`, data);
+        
         io.emit("receive-live-location", {id: socket.id, ...data});
     })
 
